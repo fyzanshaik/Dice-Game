@@ -1,1 +1,93 @@
-#index,#index1,#result{color:#fc0;font-weight:700}#index,#index1,#result,.btn{font-weight:700}.btn,body{color:#fff}.btn,.star{display:inline-block;background-color:#fc0}#result::before,.btn,.star{background-color:#fc0}.sparkle-animation,.star{animation:1s ease-in-out infinite sparkle}body{font-family:Roboto,Arial,sans-serif;background-color:#1a1a1a;text-align:center;margin:0;padding:40px}h1{font-size:48px;font-weight:900;margin-bottom:30px}h2,h3,h4{color:#ccc;font-weight:300}#result{font-size:24px;margin-top:50px;position:relative;opacity:0;transform:translateY(-20px);transition:opacity .5s,transform .5s;animation:1s forwards resultFadeIn}#result::before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:100%;height:2px;opacity:0;transition:opacity .5s}#index,#index1{font-size:48px;margin:10px}h4{margin-top:30px;font-weight:400}.btn{padding:10px 20px;font-size:18px;text-transform:uppercase;border:none;border-radius:5px;cursor:pointer;transition:background-color .3s}.btn:hover{background-color:orange}.star{width:10px;height:10px;border-radius:50%}@keyframes sparkle{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.5);opacity:1}}@keyframes resultFadeIn{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1;transform:translateY(0)}}
+/* Existing styles remain same */
+#index, #index1, #result { color:#fc0; font-weight:700; }
+.btn, body { color:#fff; }
+body {
+  font-family: Roboto, Arial, sans-serif;
+  background-color: #1a1a1a;
+  text-align: center;
+  margin: 0;
+  padding: 40px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 900;
+  margin-bottom: 30px;
+}
+
+.players {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 25px;
+}
+
+.player {
+  text-align: center;
+}
+
+.dice {
+  width: 120px;
+  margin-bottom: 10px;
+  transition: 0.2s;
+}
+
+.dice.roll {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(8deg); }
+  50% { transform: rotate(-8deg); }
+  75% { transform: rotate(5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+#result {
+  font-size: 24px;
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateY(-20px);
+  animation: resultFadeIn 0.6s forwards;
+}
+
+@keyframes resultFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  padding: 10px 20px;
+  font-size: 18px;
+  text-transform: uppercase;
+  background-color: #fc0;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: orange;
+}
+
+/* Stars container */
+#stars-container {
+  margin-top: 30px;
+}
+
+.star {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #fc0;
+  display: inline-block;
+  margin: 3px;
+  animation: sparkle 1s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50%      { transform: scale(1.5); opacity: 1; }
+}
